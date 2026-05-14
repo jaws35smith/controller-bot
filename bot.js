@@ -77,12 +77,18 @@ const c = {
   hours: 'Monday – Friday, 8:00 AM – 5:00 PM CST',
   eRefundEmail: 'erefund@controller.msstate.edu',
   payrollEmail: 'payroll@controller.msstate.edu',
+  payrollPhone: '(662) 325-2753',
+  payrollFax: '(662) 325-2874',
+  payrollAddress: '329 McArthur Hall, Room 329 (temporarily Rice Hall, 6th floor)<br>245 Barr Avenue, Mississippi State, MS 39762',
+  payrollMailstop: '9602',
   taxEmail: 'taxcompliance@controller.msstate.edu',
   vendorEmail: 'vendors@controller.msstate.edu',
   formsUrl: 'https://www.controller.msstate.edu/forms/',
   policiesUrl: 'https://www.policies.msstate.edu/current',
   quikpayUrl: 'https://quikpay.msstate.edu',
   mystateUrl: 'https://mystate.msstate.edu',
+  mystateLoginUrl: 'https://my.msstate.edu/cp/home/displaylogin',
+  payrollPaymentOptionsUrl: 'https://www.controller.msstate.edu/payroll/paymentoptions/',
 };
 
 function faqGreeting() {
@@ -157,18 +163,60 @@ function faqTaxInfo() {
 
 function faqPayroll() {
   return `The <strong>Office of Payroll</strong> provides payroll services for all MSU employees.<br><br>
+
+<strong>Payroll Contact Information:</strong><br>
+📍 ${c.payrollAddress}<br>
+📞 ${c.payrollPhone}<br>
+📠 Fax: ${c.payrollFax}<br>
+📧 <a href="mailto:${c.payrollEmail}">${c.payrollEmail}</a><br>
+Mailstop: ${c.payrollMailstop}<br><br>
+
 <strong>W-2 (Wage & Tax Statement):</strong><br>
 • Available by January 31 each year<br>
-• Access via <a href="${c.mystateUrl}" target="_blank">myState</a> → Employee Self-Service → Payroll & Compensation → W-2<br>
-• Consent to electronic delivery to access online; otherwise mailed to address on file<br><br>
+• <strong>Self-printed copy:</strong> Log in to <a href="${c.mystateLoginUrl}" target="_blank">myState Portal</a> with your NetID & password → Banner → Tax Forms → W-2 Year End Earnings Statement.<br>
+  <em>Note: Self-printed copies are NOT accepted by the IRS; they may be used for electronic filing only.</em><br>
+• <strong>IRS-accepted replacement:</strong> Contact the Payroll Office at ${c.payrollPhone} to request a replacement. We will fax or email you an authorization form. You may receive either a photocopy accepted by the IRS or a new original W-2. Proof of identification is required for pickup.<br><br>
+
 <strong>Direct Deposit:</strong><br>
-• Sign up via myState → Employee Self-Service → Payroll & Compensation → Direct Deposit<br>
-• Split deposits across up to 3 accounts allowed<br><br>
+• Enroll online: <a href="${c.payrollPaymentOptionsUrl}" target="_blank">MSU Direct Deposit Online Enrollment</a><br>
+• Or download the enrollment form from the <a href="${c.payrollPaymentOptionsUrl}" target="_blank">Payroll Payment Options</a> page and submit to the Payroll Office<br><br>
+
 <strong>Pay Schedules:</strong><br>
 • Monthly (salaried): Last working day of the month<br>
 • Semimonthly (hourly / student workers): 15th and last working day<br><br>
 <strong>Payroll Calendar:</strong> <a href="https://www.controller.msstate.edu/payroll/payroll-calendars/" target="_blank">View Calendars</a><br><br>
-<strong>Contact:</strong> <a href="mailto:${c.payrollEmail}">${c.payrollEmail}</a>`;
+
+<strong>Pay Stub & Leave Balance:</strong><br>
+Access these through <a href="${c.mystateUrl}" target="_blank">myState</a> → Employee Self-Service. Quick reference guides are available on the <a href="${c.payrollPaymentOptionsUrl}" target="_blank">Payroll Payment Options</a> page.<br><br>
+
+<strong>Tax Withholding Changes:</strong><br>
+• Federal: Complete an updated <strong>W-4</strong> from <a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf" target="_blank">IRS.gov</a><br>
+• State: Complete the <strong>Mississippi State Withholding Exemption Certificate</strong><br>
+• Forms must include your name, Social Security number, date, and signature to be valid.<br>
+• Submit in person at the Payroll Office (Room 329 McArthur Hall) or mail to mail stop ${c.payrollMailstop}.<br><br>
+
+<strong>International Employees — Tax Treaty (Form 8233):</strong><br>
+Complete <strong>Form 8233</strong> and the Payroll Affidavit at the Payroll Office. Bring your visa and passport information. Please call ahead for an appointment with Donna Switzer at 662-325-2856.<br><br>
+
+<strong>1042S Tax Treaty Replacement:</strong><br>
+Call 662-325-2573 for a replacement. You will receive a copy of the original already submitted to the IRS. Proof of identification is required for pickup.<br><br>
+
+<strong>MAR (Accounts Receivable Balance) Deductions:</strong><br>
+For questions about MAR deductions from your paycheck, contact <strong>Account Services</strong> at 662-325-2073.<br><br>
+
+<strong>Job Labor Redistribution Status:</strong><br>
+In Banner Direct Access, enter <strong>PWREBFY</strong>. Enter your printer name, page down, then enter the four-digit fiscal year, your org number, beginning and ending months (January = 01, etc.), fund (optional), sequence number “2”, position number (optional), and MSU ID (optional). Page down and save. For assistance, call the Payroll Office at ${c.payrollPhone}.<br><br>
+
+<strong>Payroll Voucher Reprint:</strong><br>
+In Banner Direct Access, enter <strong>PWRVOCC</strong>. Enter your printer name, page down, then enter the four-digit payroll year, payroll number, and your org number. Page down and save to print your voucher.<br><br>
+
+<strong>PHAHOUR Time Entry Help:</strong><br>
+If you become stuck in the time distribution block of PHAHOUR, click “Edit” then “Correct Labor Distribution Dollars,” and save. You should then be able to roll back to the MSU ID block. If this does not resolve the issue, contact the ITS Helpdesk.<br><br>
+
+<strong>Faculty Deferred Pay:</strong><br>
+Information about faculty deferred pay options is available on the <a href="https://www.controller.msstate.edu/payroll/" target="_blank">Payroll</a> page under Faculty Deferred Pay FAQ.<br><br>
+
+<strong>More Forms & Guides:</strong> <a href="${c.formsUrl}" target="_blank">Controller Forms</a>`;
 }
 
 function faqBudget() {
@@ -371,10 +419,12 @@ function answer(q) {
 
   /* specific forms / IDs */
   if (regex(l, /\b1098[-\s]?t\b/)) return faqTaxInfo();
+  if (regex(l, /\b1099\b/)) return faqTaxInfo();
   if (regex(l, /\bw[-\s]?2\b/)) return faqPayroll();
+  if (regex(l, /\b1042s\b/)) return faqPayroll();
+  if (regex(l, /\b8233\b/)) return faqPayroll();
   if (regex(l, /\bw[-\s]?9\b/)) return faqVendor();
   if (regex(l, /\bw[-\s]?8\b/)) return faqVendor();
-  if (regex(l, /\b1099\b/)) return faqTaxInfo();
 
   /* specific topics — order matters (most specific first) */
   if (has(l, ['erefund', 'e-refund', 'direct', 'deposit', 'ach']) && (has(l, ['student', 'refund', 'financial', 'aid']) || !has(l, ['payroll', 'employee', 'wage']))) {
@@ -387,6 +437,22 @@ function answer(q) {
   if (has(l, ['travel', 'reimburse', 'per diem', 'mileage', 'hotel', 'airfare', 'lodging'])) return faqTravel();
 
   if (has(l, ['vendor', 'supplier', 'contractor', 'w9', 'w-9', 'payment', 'invoice', 'purchase order', 'po'])) return faqVendor();
+
+  if (has(l, ['mar', 'accounts receivable', 'deduct', 'withheld', 'garnish'])) return faqPayroll();
+
+  if (has(l, ['phahour', 'time entry', 'time distribution', 'labor distribution', 'keying time', 'stuck', 'edit'])) return faqPayroll();
+
+  if (has(l, ['job labor', 'redistribution', 'pwrebfy'])) return faqPayroll();
+
+  if (has(l, ['payroll voucher', 'voucher', 'pwrvocc', 'print voucher'])) return faqPayroll();
+
+  if (has(l, ['withholding', 'exemption', 'allowance', 'w4', 'w-4', 'tax withholding', 'withhold'])) return faqPayroll();
+
+  if (has(l, ['pay stub', 'leave balance', 'paycheck', 'earnings statement'])) return faqPayroll();
+
+  if (has(l, ['deferred pay', 'faculty deferred', 'annualized'])) return faqPayroll();
+
+  if (has(l, ['tax treaty', '1042s', '1042-s', 'non-resident', 'nonresident', 'alien', 'international employee', 'visa', 'form 8233'])) return faqPayroll();
 
   if (has(l, ['payroll', 'paycheck', 'wage', 'salary', 'hourly', 'semimonthly', 'w2', 'w-2', 'employee'])) return faqPayroll();
 
